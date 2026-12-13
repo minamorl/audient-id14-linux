@@ -1,8 +1,13 @@
 [package]
 name = "id14-protocol"
 version = "0.1.0"
-edition = "2021"
+edition.workspace = true
+rust-version.workspace = true
 license = "MIT OR Apache-2.0"
+repository.workspace = true
+homepage.workspace = true
 description = "Pure, host-independent control-protocol library for the Audient iD14 (mk1/mk2)"
+keywords = ["audio", "audient", "id14", "uac2", "usb"]
+categories = ["hardware-support", "multimedia::audio"]
 
 [dependencies]

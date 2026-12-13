@@ -1,9 +1,15 @@
 [package]
 name = "id14-sr"
 version = "0.1.0"
-edition = "2021"
+edition.workspace = true
+rust-version.workspace = true
 license = "MIT"
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
 description = "48 kHz stereo streaming high-frequency completion for playback"
+keywords = ["audio", "dsp", "linux", "super-resolution"]
+categories = ["multimedia::audio"]
 
 [dependencies]
 rustfft = "6.4.1"

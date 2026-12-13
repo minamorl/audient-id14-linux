@@ -1,9 +1,15 @@
 [package]
 name = "id14-sr-ladspa"
 version = "0.1.0"
-edition = "2021"
+edition.workspace = true
+rust-version.workspace = true
 license = "MIT"
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
 description = "LADSPA adapter for id14-sr high-frequency completion"
+keywords = ["audio", "ladspa", "linux", "pipewire"]
+categories = ["multimedia::audio"]
 
 [lib]
 crate-type = ["cdylib", "rlib"]
