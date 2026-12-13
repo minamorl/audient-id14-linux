@@ -6,8 +6,9 @@ PartOf=wireplumber.service
 
 [Service]
 Type=simple
-ExecStart=/run/current-system/sw/bin/pipewire -c filter-chain.conf
+ExecStart=/usr/bin/env pipewire -c filter-chain.conf
 ExecStartPost=%h/.local/bin/id14-sr reconcile
+Environment="PATH=%h/.local/bin:%h/.nix-profile/bin:/run/current-system/sw/bin:/usr/local/bin:/usr/bin:/bin"
 Environment=LADSPA_PATH=%h/.local/lib/ladspa
 LockPersonality=yes
 MemoryDenyWriteExecute=yes

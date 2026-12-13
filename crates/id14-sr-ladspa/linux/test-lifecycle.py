@@ -470,6 +470,12 @@ const void *ladspa_descriptor(unsigned long i) { return i ? 0 : &descriptor; }
         self.assertIn('%h/.nix-profile/bin:/run/current-system/sw/bin', restore)
         self.assertNotIn('@PYTHON@', restore)
 
+    def test_shipped_filter_unit_resolves_pipewire_portably(self):
+        unit = (SOURCE / FILTER).read_text()
+        self.assertNotIn('/nix/store', unit)
+        self.assertIn('ExecStart=/usr/bin/env pipewire -c filter-chain.conf', unit)
+        self.assertIn('/run/current-system/sw/bin:/usr/local/bin:/usr/bin:/bin', unit)
+
     def test_success_preserves_running_selection_mix_and_off(self):
         timings = []
         for selection in ('all', 'line', 'headphones', None):

@@ -46,8 +46,9 @@ measured improvement in listening quality.
 
 Physical sink volume above 100% amplifies the signal after SR and can still
 exceed full scale at the DAC. The 1024-frame delay is not declared to
-PipeWire. The installed filter unit's `ExecStart` assumes the NixOS path
-`/run/current-system/sw/bin/pipewire`.
+PipeWire. The installed filter unit resolves `pipewire` via `/usr/bin/env pipewire`
+with a `PATH` covering both NixOS (`/run/current-system/sw/bin`) and standard
+FHS Linux distributions (`/usr/local/bin:/usr/bin:/bin`).
 
 ## Linux build and install
 

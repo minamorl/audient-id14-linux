@@ -333,11 +333,11 @@ static PORT_DESCRIPTORS: [c_int; PORT_COUNT] = [
 struct PortNames([*const c_char; PORT_COUNT]);
 unsafe impl Sync for PortNames {}
 static PORT_NAMES: PortNames = PortNames([
-    b"Input L\0".as_ptr().cast(),
-    b"Input R\0".as_ptr().cast(),
-    b"Output L\0".as_ptr().cast(),
-    b"Output R\0".as_ptr().cast(),
-    b"Mix\0".as_ptr().cast(),
+    c"Input L".as_ptr(),
+    c"Input R".as_ptr(),
+    c"Output L".as_ptr(),
+    c"Output R".as_ptr(),
+    c"Mix".as_ptr(),
 ]);
 
 const NO_HINT: LadspaPortRangeHint = LadspaPortRangeHint {
@@ -359,14 +359,14 @@ static PORT_HINTS: [LadspaPortRangeHint; PORT_COUNT] = [
 ];
 
 static DESCRIPTOR: LadspaDescriptor = LadspaDescriptor {
-    unique_id: 0x4944_31,
-    label: b"id14_sr_stereo\0".as_ptr().cast(),
+    unique_id: 0x0049_4431,
+    label: c"id14_sr_stereo".as_ptr(),
     // Our four Rust audio slices must not alias. LADSPA hosts honor this flag by
     // providing distinct input and output buffers.
     properties: 0x2,
-    name: b"iD14 Stereo High-Frequency Completion\0".as_ptr().cast(),
-    maker: b"audient-id14-linux contributors\0".as_ptr().cast(),
-    copyright: b"MIT\0".as_ptr().cast(),
+    name: c"iD14 Stereo High-Frequency Completion".as_ptr(),
+    maker: c"audient-id14-linux contributors".as_ptr(),
+    copyright: c"MIT".as_ptr(),
     port_count: PORT_COUNT as c_ulong,
     port_descriptors: PORT_DESCRIPTORS.as_ptr(),
     port_names: PORT_NAMES.0.as_ptr(),

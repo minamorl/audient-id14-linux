@@ -129,9 +129,9 @@ mod tests {
             let mut mid = 0.0;
             let mut side = 0.0;
             for bin in bins {
-                for component in 0..2 {
-                    mid += (bin[0][component] + bin[1][component]).powi(2);
-                    side += (bin[0][component] - bin[1][component]).powi(2);
+                for (&left, &right) in bin[0].iter().zip(&bin[1]) {
+                    mid += (left + right).powi(2);
+                    side += (left - right).powi(2);
                 }
             }
             (side / mid).sqrt()

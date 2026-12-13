@@ -1,7 +1,10 @@
 # audient-id14-linux
 
-Linux control tool for the **Audient iD14 MKII** (mk2, USB `2708:0008`)
-audio interface.
+[![CI](https://github.com/minamorl/audient-id14-linux/actions/workflows/ci.yml/badge.svg)](https://github.com/minamorl/audient-id14-linux/actions/workflows/ci.yml)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
+
+Linux control tool and PipeWire Smart Filter for the **Audient iD14 MKII** (mk2, USB `2708:0008`)
+audio interface. Clean-room protocol specification, zero proprietary binaries.
 
 The **iD14 MKII (mk2)** is the primary target: it is the project owner's unit,
 and it is what the default target, CLI auto-detection priority, udev rule
@@ -108,15 +111,52 @@ same intent applies to mk1, unverified.
   describes. No UCM profile exists for the mk1 (PID `0x0002`); how to handle
   that is not decided.
 
-## Building
+## Building & Quick Start (Linux)
+
+### Prerequisites
+
+- Rust toolchain (`rustc` / `cargo` >= 1.88)
+- `libusb-1.0` development headers and `pkg-config` (required by `id14ctl` via `rusb`):
 
 ```sh
-cargo build --workspace
+# Debian / Ubuntu
+sudo apt-get install libusb-1.0-0-dev pkg-config
+
+# Arch Linux
+sudo pacman -S libusb pkgconf
+
+# Fedora
+sudo dnf install libusb1-devel pkgconf-pkg-config
+
+# NixOS (temporary dev shell)
+nix-shell -p rustc cargo libusb1 pkg-config
+```
+
+### Build and test
+
+```sh
+cargo build --workspace --release
 cargo test --workspace
 ```
 
-`id14ctl` will require `libusb-1.0` development headers once its USB backend
-lands (`sudo apt-get install libusb-1.0-0-dev pkg-config` on Debian/Ubuntu).
+### Quick start (`id14ctl` read-only check)
+
+1. Install the udev rules for non-root USB access (see [udev rules](#udev-rules)) and replug the iD14:
+
+```sh
+sudo cp udev/99-audient-id14.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules && sudo udevadm trigger
+```
+
+2. Run the read-only discovery and control dump commands:
+
+```sh
+./target/release/id14ctl list
+./target/release/id14ctl info
+./target/release/id14ctl dump
+```
+
+To also install the optional PipeWire / WirePlumber realtime SR filter (`id14-sr`), see [crates/id14-sr-ladspa/README.md](crates/id14-sr-ladspa/README.md).
 
 ## Verifying on Ubuntu (read-only)
 
@@ -190,8 +230,11 @@ DFU interface (mk2 では interface 4) 経由の UAC2 class 要求で
 `Audient-iD14-0008.conf` は mk2 用です。
 
 2026-09-24 に mk2 で descriptor と GET 方向の要求を観測しました。SET (書込み) と
-Linux 上の動作はまだ未照合です。Ubuntu での read-only 照合には
+Linux 上の動作はまだ未照合です。Linux での read-only 照合には
 `tools/verify-linux.sh` を使ってください (書込みは一切行いません)。
+ビルドには Rust (>= 1.88) と `libusb-1.0` 開発ヘッダ (`libusb-1.0-0-dev` / `libusb` / `libusb1-devel`) が必要です。
+PipeWire / WirePlumber 向けのリアルタイム高域補完フィルタ (`id14-sr`) の導入手順は
+[crates/id14-sr-ladspa/README.md](crates/id14-sr-ladspa/README.md) を参照してください。
 
 Audient 社とは一切関係のない非公式プロジェクトであり、利用は自己責任で
 お願いします。
